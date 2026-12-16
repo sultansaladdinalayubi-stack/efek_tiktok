@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gesture Effects</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" data-state="idle" data-gesture="">
+    <h1>Gerakkan tangan,<br>ubah suasana.</h1>
+    <div class="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="canvas"></canvas>
+      <div id="overlay" class="overlay">
+        <button id="start" type="button">Nyalakan kamera</button>
+        <p id="status" role="status">Gambar kamera tetap di perangkatmu.</p>
+      </div>
+    </div>
+    <ul class="cues">
+      <li class="rain"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c8 11 12 17 12 23a12 12 0 0 1-24 0c0-6 4-12 12-23Z"/></svg><b>Hujan</b>Jempol ke bawah</li>
+      <li class="love"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 41C10 31 5 24 5 17a10 10 0 0 1 19-4 10 10 0 0 1 19 4c0 7-5 14-19 24Z"/></svg><b>Hati</b>Dua tangan membentuk hati</li>
+      <li class="rock"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 3 5 14 15-3-10 11 10 11-15-3-5 14-5-14-15 3 10-11L4 14l15 3Z"/></svg><b>Disko</b>Telunjuk dan kelingking</li>
+    </ul>
+    <p id="live" class="sr" aria-live="polite"></p>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

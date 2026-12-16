@@ -1,0 +1,48 @@
+:root { --bg:#2440b8; --ink:#11163f; --white:#fff; --rain:#8ad8ff; --love:#ff7b93; --rock:#ffc533; }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--white); font:500 16px/1.4 "Bricolage Grotesque", system-ui, sans-serif; transition:background-color .5s; }
+body:has([data-gesture="thumbs_down"]) { background:#17306b; }
+body:has([data-gesture="love"]) { background:#a3214f; }
+body:has([data-gesture="rock"]) { background:#4a1d78; }
+.app { width:min(100%, 960px); padding:24px 16px; }
+h1 { margin:0 0 20px; font-size:clamp(32px, 7vw, 64px); font-weight:800; line-height:.98; letter-spacing:-.02em; }
+
+.stage { --r:1.7778; position:relative; width:min(100%, calc(70vh * var(--r))); aspect-ratio:var(--r); min-height:240px; margin:auto; overflow:hidden; background:var(--ink); border:6px solid var(--ink); border-radius:12px; box-shadow:10px 10px 0 var(--ink); }
+/* bukan display:none, agar Safari tetap memutar video */
+video { position:absolute; width:1px; height:1px; opacity:0; }
+canvas { display:block; width:100%; height:100%; object-fit:contain; }
+.overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:16px; text-align:center; }
+.overlay::before, .overlay::after { content:""; position:absolute; top:0; bottom:0; width:50%; z-index:-1; background:repeating-linear-gradient(90deg, #d8344f 0 22px, #b8233f 22px 44px); transition:transform .9s cubic-bezier(.7,0,.2,1); }
+.overlay::before { left:0; }
+.overlay::after { right:0; }
+.overlay { z-index:1; transition:visibility 0s .9s; }
+.overlay.hidden { visibility:hidden; }
+.overlay.hidden::before { transform:translateX(-101%); }
+.overlay.hidden::after { transform:translateX(101%); }
+.overlay.hidden > * { opacity:0; transition:opacity .2s; }
+.overlay p { margin:0; max-width:32em; padding:6px 12px; background:var(--ink); border-radius:6px; }
+
+button { min-height:52px; padding:14px 28px; font-family:inherit; font-size:20px; font-weight:800; color:var(--ink); background:var(--rock); border:3px solid var(--ink); border-radius:999px; box-shadow:0 7px 0 var(--ink); cursor:pointer; transition:transform .12s, box-shadow .12s; }
+button:hover { transform:translateY(-2px); box-shadow:0 9px 0 var(--ink); }
+button:active { transform:translateY(7px); box-shadow:0 0 0 var(--ink); }
+button:focus-visible { outline:4px solid var(--white); outline-offset:4px; }
+[data-state="loading"] button { pointer-events:none; animation:wobble .7s ease-in-out infinite alternate; }
+
+.cues { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:28px 0 0; padding:0; list-style:none; }
+.cues li { padding:14px; color:var(--ink); background:var(--white); border-radius:10px; transition:transform .35s cubic-bezier(.3,1.8,.5,1), background-color .25s; }
+.cues b { display:block; font-size:22px; font-weight:800; }
+.cues svg { width:44px; height:44px; fill:var(--ink); }
+[data-gesture="thumbs_down"] .rain, [data-gesture="love"] .love, [data-gesture="rock"] .rock { transform:translateY(-10px) rotate(-2deg) scale(1.04); }
+[data-gesture="thumbs_down"] .rain { background:var(--rain); }
+[data-gesture="love"] .love { background:var(--love); }
+[data-gesture="rock"] .rock { background:var(--rock); }
+[data-gesture="thumbs_down"] .rain svg { animation:drip .7s ease-in infinite; }
+[data-gesture="love"] .love svg { animation:beat .6s ease-in-out infinite; }
+[data-gesture="rock"] .rock svg { animation:spin 1.6s linear infinite; }
+@keyframes drip { from { transform:translateY(-8px); } to { transform:translateY(8px); opacity:.2; } }
+@keyframes beat { 40% { transform:scale(1.25); } }
+@keyframes spin { to { transform:rotate(1turn); } }
+@keyframes wobble { from { rotate:-3deg; } to { rotate:3deg; } }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+@media (max-width:600px) { .cues { grid-template-columns:1fr; } .cues svg { float:left; margin-right:12px; } }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition-duration:0s !important; transition-delay:0s !important; } }
